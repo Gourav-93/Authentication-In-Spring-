@@ -1,20 +1,18 @@
 package com.auth.backend.Controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import com.auth.backend.DTO.AuthResponse;
+import com.auth.backend.DTO.LoginRequest;
 import com.auth.backend.DTO.RegisterRequest;
 import com.auth.backend.Service.AuthService;
 
 @RestController
-@RequestMapping("/auth")
-@CrossOrigin("*")
+@RequestMapping("/api/auth")
+@CrossOrigin("*") 
 public class AuthController {
-    
+
     @Autowired
     private AuthService authService;
 
@@ -23,4 +21,8 @@ public class AuthController {
         return authService.register(request);
     }
 
+    @PostMapping("/login")
+    public AuthResponse login(@RequestBody LoginRequest request) {
+        return authService.login(request);
+    }
 }
